@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:15-alpine:///test_library_db
+    username: test_user
+    password: test_password
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: ${spring.embedded.kafka.brokers}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  flyway:
+    enabled: false  # Отключаем Flyway в тестах
+
+  sql:
+    init:
+      mode: never
+
+# Отключаем ненужные компоненты для тестов
+booking:
+  kafka:
+    enabled: false  # Можно отключить Kafka для некоторых тестов
+
+# Testcontainers настройки
+embedded:
+  kafka:
+    partitions: 1
